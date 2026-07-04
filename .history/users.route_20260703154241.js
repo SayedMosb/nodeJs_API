@@ -1,0 +1,41 @@
+const express = require('express');
+const router = express.Router();
+const multer = require('multer');
+const path = require('path');
+
+const usersController = require('./users.controller');
+
+// ================= Multer Configuration =================
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, path.join(__dirname, "uploads"));
+  },
+
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + path.extname(file.originalname));
+  }
+});
+
+const upload = multer({
+  storage: storage
+});
+
+
+const upload = multer({
+  storage,
+  fileFilter
+});
+
+// ================= Routes =================
+
+router.get('/', usersController.getAllUsers);
+
+router.post(
+  '/register',
+  upload.single('avatar'),
+  usersController.register);
+
+router.post('/login', usersController.login);
+
+module.exports = router;

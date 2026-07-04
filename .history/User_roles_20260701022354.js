@@ -1,0 +1,3 @@
+const uSERROLES ={
+    ADMIN:"ADMIN",
+}

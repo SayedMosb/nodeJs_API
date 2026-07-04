@@ -1,0 +1,118 @@
+// const http = require('http');
+// const fs = require('fs');
+
+// const server = http.createServer((request, response) => {
+//     console.log(request.url);
+
+//     const homePage = fs.readFileSync('./index.html');
+//     const homePagecss = fs.readFileSync('./index.css');
+
+//     if (request.url == '/') {
+//         response.write(homePage);
+//     } else if (request.url === '/about') {
+//         response.write(homePagecss);
+//     }
+
+//     response.end();
+// });
+
+// server.listen(5002, () => {
+//     console.log('listen on port 5002');
+//});
+
+// const os =require('fs');
+// os.readFileSync('file.txt','utf-8',(error,data)=>{
+//     if(error){;
+//         console.log('error to opening file');
+//     }else{
+//         console.log("constent file : ",data)
+//     }
+    
+// });
+
+// console.log('------------------------------------------------');
+
+// const files =require('./test2');
+// console.log(files.add(10,20));
+///////////////////////////////////////////////////////
+// const inquirer = require('inquirer');
+// const { Command } = require('commander');
+
+// const program = new Command();
+// program
+//   .name('codezone-course-messenger')
+//   .description('CLI to make courses')
+//   .version('10.1.20');
+
+//   program
+//   .command('add <title>')
+//   .action(async (title) => {
+//      const answer = await inquirer.prompt([
+//       {
+//         type: 'input',
+//         name: 'programing',
+//         message: 'What is your favorite language?'
+//       }
+//     ]);
+// console.log("course title: ",title);
+// console.log("fouvorite language: ",answer.programing)
+//   });
+// program.parse(process.argv);
+/////////////////////////////////////////////////////////////////////
+
+// const https = require('node:http');
+// const { json } = require('node:stream/consumers');
+
+// const server =https.createServer((request,response)=>{
+//   console.log('url ',request.url);
+//   if(request.url ==='/'){
+//     response.write(JSON.stringify({
+//       id:"123",
+//       name:"sayed"
+//     }));
+//     response.end();
+//   }else{
+//     response.write("page not found");
+//     response.end();
+//   }
+
+// })
+
+// server.listen(3001,()=>{
+//   console.log('listing on port 3001');
+// });
+/////////////////////////////////////////////////////////////////////////////////////
+// const fss = require('node:fs');
+// fss.readFileSync('/test.txt','utf-8',(error,data)=>{
+//   if(error){
+//     console.log('error file reading');
+//   }else{
+//     console.log('file content => ',data);
+//   }
+// })
+// const express = require('express');
+// const app = express();
+// const course =[
+//   {
+//     id:1,
+//     title:"java language",
+//     price:1000
+//   },
+//   {
+//     id:2,
+//     title:"react programing",
+//     prices:200
+//   }
+// ]
+// app.get('/api/course',(req,res)=>{
+//   res.json(course);
+// })
+
+// app.listen(3000, () => {
+//   console.log('Server running on http://localhost:3000');
+// });
+console.log('first')
+const fss = require('node:fs');
+const content =fss.readFile('./text.txt','utf-8');
+console.log(content);
+console.log('secound')
