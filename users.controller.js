@@ -13,7 +13,11 @@ const getAllUsers = async (req, res) => {
     // const page =Number(query.page) || 1;
     // const skip =(page - 1)*limit;
     // const users = await user.find({}).limit(limit).skip(skip); 
-const users = await user.find({}, { __v: 0, password: 0 });
+const users = await user.find({}, {
+  __v: 0,
+  password: 0,
+  token: 0
+});
     res.status(200).json({status:httpStatusTest.SUCCESS,data:{users}});
 
   } catch (err) {
