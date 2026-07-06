@@ -28,14 +28,14 @@ const users = await user.find({}, {
 const register = async (req, res) => {
   try {
    const {
-    fullName,
+    name,
     email,
     grade,
     section,
     password
 } = req.body;
 
-    if (!fullName || !email || !grade ||! password) {
+    if (!name || !email || !grade ||! password) {
       return res.status(400).json({
         status: 'fail',
         message: 'All fields are required'
@@ -54,7 +54,7 @@ const register = async (req, res) => {
     const hashpassword = await bcrypt.hash(password, 10);
 
    const newUser = await user.create({
-    fullName,
+    name,
     email,
     grade,
     section,

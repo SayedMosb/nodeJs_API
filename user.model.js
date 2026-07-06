@@ -3,7 +3,7 @@ const validator = require('validator');
 const { USERROLES } = require('./User_roles');
 
 const userSchema = new mongoose.Schema({
-    fullName: {
+    name: {
         type: String,
         required: true,
         trim: true
