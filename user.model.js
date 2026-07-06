@@ -29,7 +29,10 @@ const userSchema = new mongoose.Schema({
             'الدكتوراه'
         ]
     },
-
+  section:{
+     type:String,
+     default:'حاسبات'
+  },
     password: {
         type: String,
         required: true,

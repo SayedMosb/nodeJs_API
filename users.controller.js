@@ -35,7 +35,7 @@ const register = async (req, res) => {
     password
 } = req.body;
 
-    if (!fullName || !email || !grade||!section ||! password) {
+    if (!fullName || !email || !grade ||! password) {
       return res.status(400).json({
         status: 'fail',
         message: 'All fields are required'
