@@ -33,7 +33,7 @@ const upload = multer({storage,fileFilter});
 
 // ================= Routes =================
 
-router.get('/',verifyToken,allowTo('ADMIN', 'MANAGER'),usersController.getAllUsers);
+router.get('/',verifyToken,allowTo('ADMIN'),usersController.getAllUsers);
 router.post('/register',upload.single('avatar'),usersController.register);
 
 router.post('/login', usersController.login);

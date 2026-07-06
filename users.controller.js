@@ -27,9 +27,15 @@ const users = await user.find({}, {
 
 const register = async (req, res) => {
   try {
-    const { firstName, lastName, email, password ,role} = req.body;
+   const {
+    fullName,
+    email,
+    grade,
+    section,
+    password
+} = req.body;
 
-    if (!firstName || !lastName || !email || ! password) {
+    if (!fullName || !email || !grade||!section ||! password) {
       return res.status(400).json({
         status: 'fail',
         message: 'All fields are required'
@@ -47,14 +53,15 @@ const register = async (req, res) => {
 
     const hashpassword = await bcrypt.hash(password, 10);
 
-    const newUser = await user.create({
-      firstName,
-      lastName,
-      email,
-      password: hashpassword,
-      role,
-      avatar: req.file ? `uploads/${req.file.filename}`:'uploads/ICPC.png'
-    });
+   const newUser = await user.create({
+    fullName,
+    email,
+    grade,
+    section,
+    password: hashpassword,
+    role: "student",
+    avatar: req.file ? `uploads/${req.file.filename}` : "uploads/ICPC.png"
+});
 
    const token = await generateJWT({
   id: newUser._id,

@@ -1,6 +1,8 @@
 const uSERROLES ={
     ADMIN:"ADMIN",
-    USER:"USER",
+    USER:"student",
     MANAGER:"MANAGER"
+    
 }
 module.exports = {uSERROLES};
+
