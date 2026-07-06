@@ -40,14 +40,14 @@ const userSchema = new mongoose.Schema({
         type: String
     },
 
-    role: {
-        type: String,
-        enum: [
-            USERROLES.USER,
-            USERROLES.ADMIN
-        ],
-        default: USERROLES.USER
-    },
+  role: {
+    type: String,
+    enum: [
+        USERROLES.ADMIN,
+        USERROLES.USER
+    ],
+    default: USERROLES.USER
+},
 
     avatar: {
         type: String,

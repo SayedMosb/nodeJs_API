@@ -1,8 +1,6 @@
-const uSERROLES ={
-    ADMIN:"ADMIN",
-    USER:"student",
-    MANAGER:"MANAGER"
-    
-}
-module.exports = {uSERROLES};
+const USERROLES = {
+    ADMIN: "ADMIN",
+    USER: "student"
+};
 
+module.exports = { USERROLES };
